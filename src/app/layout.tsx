@@ -1,33 +1,17 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Dancing_Script, Raleway } from "next/font/google";
+import { Figtree, Gabarito } from "next/font/google";
+import { esMuestra } from "@/lib/negocio";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const dancingScript = Dancing_Script({
-  variable: "--font-dancing-script",
-  subsets: ["latin"],
-});
-
-const raleway = Raleway({
-  variable: "--font-raleway",
-  subsets: ["latin"],
-});
+const titulo = Gabarito({ variable: "--font-titulo", subsets: ["latin", "latin-ext"] });
+const texto = Figtree({ variable: "--font-texto", subsets: ["latin", "latin-ext"] });
 
 export const metadata: Metadata = {
-  title: "Kalfu Terapias Holísticas | Bienestar y Sanación en Curicó",
-  description: "Espacio de sanación y bienestar integral en Curicó. Reiki, Flores de Bach, Sonoterapia y Masajes Terapéuticos para tu equilibrio emocional y físico.",
-  icons: {
-    icon: '/logo-emblem.png',
-  },
+  title: "Kalfú Terapias Holísticas | Masajes y terapias en Curicó",
+  description:
+    "Masajes relajantes, descontracturantes y exprés, aromaterapia y más en Paseo Montt 637, local 16, Curicó. También vamos a empresas, colegios y ferias.",
+  icons: { icon: "/images/kalfu/flor-azul.png" },
+  robots: esMuestra ? { index: false, follow: false } : undefined,
 };
 
 export default function RootLayout({
@@ -38,7 +22,7 @@ export default function RootLayout({
   return (
     <html lang="es" className="scroll-smooth">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${dancingScript.variable} ${raleway.variable} antialiased`}
+        className={`${titulo.variable} ${texto.variable} antialiased`}
       >
         {children}
       </body>
